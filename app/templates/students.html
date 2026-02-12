@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2>Student Records</h2>
+        
+        <form method="GET" action="{{ url_for('main.view_students') }}" style="display: flex; gap: 10px;">
+            <input type="text" name="q" placeholder="Search name or email..." value="{{ search_query }}" 
+                   style="padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+            <button type="submit" class="btn btn-edit">Search</button>
+            {% if search_query %}
+                <a href="{{ url_for('main.view_students') }}" class="btn btn-delete">Clear</a>
+            {% endif %}
+        </form>
+    </div>
+
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Photo</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                    <th>Enrollment</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td>{{ loop.index + (page - 1) * 10 }}</td>
+                    
+                    <td>
+                        <img src="{{ url_for('static', filename='uploads/' + (student.photo_path or 'default.jpg')) }}" 
+                             alt="Profile" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                    </td>
+                    <td>{{ student.first_name }} {{ student.last_name }}</td>
+                    <td>{{ student.email }}</td>
+                    <td>{{ student.dept_name }}</td>
+                    <td>{{ student.enrollment_date }}</td>
+                    <td>
+                        <form action="{{ url_for('main.delete_student', id=student.student_id) }}" 
+                              method="POST" class="delete-form" 
+                              data-name="{{ student.first_name }} {{ student.last_name }}"
+                              style="display:inline;">
+                            <button type="submit" class="btn btn-delete">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7" style="text-align: center;">No students found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="pagination" style="margin-top: 20px; text-align: center;">
+        {% if page > 1 %}
+            <a href="{{ url_for('main.view_students', page=page-1, q=search_query) }}" class="btn btn-edit">Previous</a>
+        {% endif %}
+        
+        <span style="margin: 0 15px;">Page {{ page }} of {{ total_pages }}</span>
+        
+        {% if page < total_pages %}
+            <a href="{{ url_for('main.view_students', page=page+1, q=search_query) }}" class="btn btn-edit">Next</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

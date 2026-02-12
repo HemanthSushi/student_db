@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card" style="text-align: center; margin-top: 50px; padding: 40px;">
+    <h1 style="color: var(--primary-color);">Student Database Management System</h1>
+    <p style="font-size: 1.2rem; color: #666; margin-bottom: 30px;">
+        Welcome to the centralized academic record system. <br>
+        Please log in to manage students, departments, and enrollment data.
+    </p>
+    
+    <a href="{{ url_for('auth.login') }}" class="btn btn-edit" style="font-size: 1.2rem; padding: 10px 30px;">
+        Go to Login
+    </a>
+</div>
+{% endblock %}

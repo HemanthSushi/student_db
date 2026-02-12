@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card" style="max-width: 600px; margin: 0 auto;">
+    <h2>{{ action }} Student</h2>
+    <form method="POST" action="{{ url_for('main.add_student') }}" enctype="multipart/form-data">
+        
+        <div class="form-group">
+            <label>First Name</label>
+            <input type="text" name="first_name" required class="form-control">
+        </div>
+        
+        <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" name="last_name" required class="form-control">
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email" required class="form-control">
+        </div>
+
+        <div class="form-group">
+            <label>Department</label>
+            <select name="dept_id" required class="form-control">
+                <option value="">Select Department...</option>
+                {% for dept in departments %}
+                <option value="{{ dept.dept_id }}">{{ dept.dept_name }} ({{ dept.dept_code }})</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Date of Birth</label>
+            <input type="date" name="dob" required class="form-control">
+        </div>
+
+        <div class="form-group">
+            <label>Gender</label>
+            <select name="gender" required class="form-control">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Profile Photo</label>
+            <input type="file" name="photo" class="form-control" accept=".jpg, .jpeg, .png">
+        </div>
+
+        <button type="submit" class="btn btn-edit" style="margin-top: 15px;">Save Student</button>
+    </form>
+</div>
+{% endblock %}
